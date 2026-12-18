@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherNow - Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <h2>Weather<span>Now</span></h2>
+            </div>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#details">Weather Details</a>
+            </nav>
+
+            <div class="live-status">
+                <span class="status-dot"></span>
+                Weather Dashboard
+            </div>
+
+        </header>
+
+
+        <!-- Search Section -->
+
+        <section class="search-section" id="home">
+
+            <div>
+                <h1>Discover the Weather</h1>
+                <p>Stay updated with the latest weather conditions.</p>
+            </div>
+
+            <form class="search-box" id="searchForm">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <input type="text" id="cityInput" placeholder="Search your city..." aria-label="Enter city name">
+
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Current Weather -->
+
+        <main>
+
+            <section class="weather-card">
+
+                <div class="weather-left">
+
+                    <p class="weather-label">
+                        <i class="fa-solid fa-location-dot"></i>
+                        CURRENT WEATHER
+                    </p>
+
+                    <h2 id="cityName">Hyderabad, India</h2>
+
+                    <p class="date" id="currentDate"></p>
+
+                    <div class="temperature">
+                        <h1 id="temperature">28</h1>
+                        <span>°C</span>
+                    </div>
+
+                    <h3 id="condition">Partly Cloudy</h3>
+
+                    <p class="feels">
+                        Feels like <span id="feelsLike">30°C</span>
+                    </p>
+
+                </div>
+
+                <div class="weather-right">
+
+                    <div class="weather-icon">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+
+                    <p>Today's Weather</p>
+
+                    <div class="high-low">
+                        <span>H: 31°</span>
+                        <span>L: 23°</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Weather Highlights -->
+
+            <section class="details-section" id="details">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Weather Highlights</h2>
+                        <p>Today's weather at a glance</p>
+                    </div>
+
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+
+                        <p>Humidity</p>
+                        <h2 id="humidity">65%</h2>
+                        <small>Air moisture level</small>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+
+                        <p>Wind Speed</p>
+                        <h2 id="wind">12 km/h</h2>
+                        <small>Current wind condition</small>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+
+                        <p>Pressure</p>
+                        <h2 id="pressure">1012 hPa</h2>
+                        <small>Atmospheric pressure</small>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+
+                        <p>Visibility</p>
+                        <h2 id="visibility">10 km</h2>
+                        <small>Outdoor visibility</small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Seven Day Forecast -->
+
+            <section class="forecast-section" id="forecast">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>7-Day Forecast</h2>
+                        <p>Weather predictions for upcoming days</p>
+                    </div>
+
+                    <span class="week-label">
+                        <i class="fa-regular fa-calendar"></i>
+                        This Week
+                    </span>
+
+                </div>
+
+                <div class="forecast-grid" id="forecastGrid">
+
+                    <!-- JavaScript creates forecast cards here -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer>
+
+                <div class="footer-logo">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    WeatherNow
+                </div>
+
+                <p>Making every day a little more predictable.</p>
+
+                <p class="developer">
+                    Designed & Developed by Bhavagna
+                </p>
+
+                <p class="copyright">
+                    © 2026 WeatherNow. All Rights Reserved.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
