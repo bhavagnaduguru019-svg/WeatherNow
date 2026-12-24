@@ -1,242 +1,256 @@
-const weatherData = {
+// Weather data stored in Celsius
 
-    hyderabad: {
-        city: "Hyderabad, India",
-        temp: 28,
-        condition: "Partly Cloudy",
-        feels: 30,
-        humidity: 65,
+const sampleWeather = {
+    current: {
+        city: "Hyderabad",
+        date: "2026-12-24",
+        temperature: 32,
+        feelsLike: 34,
+        condition: "sunny",
+        humidity: 45,
         wind: 12,
         pressure: 1012,
-        visibility: 10,
-        icon: "fa-cloud-sun"
+        visibility: 10
     },
 
-    mumbai: {
-        city: "Mumbai, India",
-        temp: 31,
-        condition: "Sunny",
-        feels: 34,
-        humidity: 70,
-        wind: 15,
-        pressure: 1010,
-        visibility: 9,
-        icon: "fa-sun"
-    },
-
-    delhi: {
-        city: "Delhi, India",
-        temp: 24,
-        condition: "Cloudy",
-        feels: 25,
-        humidity: 55,
-        wind: 10,
-        pressure: 1015,
-        visibility: 8,
-        icon: "fa-cloud"
-    },
-
-    bangalore: {
-        city: "Bangalore, India",
-        temp: 26,
-        condition: "Rainy",
-        feels: 27,
-        humidity: 80,
-        wind: 9,
-        pressure: 1011,
-        visibility: 7,
-        icon: "fa-cloud-rain"
-    },
-
-    chennai: {
-        city: "Chennai, India",
-        temp: 32,
-        condition: "Sunny",
-        feels: 36,
-        humidity: 75,
-        wind: 14,
-        pressure: 1009,
-        visibility: 10,
-        icon: "fa-sun"
-    }
-
+    daily: [
+    { date: "2026-12-27", condition: "sunny", max: 33, min: 24 },
+    { date: "2026-12-28", condition: "cloudy", max: 29, min: 22 },
+    { date: "2026-12-29", condition: "rain", max: 26, min: 20 },
+    { date: "2026-12-30", condition: "sunny", max: 34, min: 25 },
+    { date: "2026-12-31", condition: "cloudy", max: 30, min: 23 },
+    { date: "2027-01-01", condition: "rain", max: 27, min: 21 },
+    { date: "2027-01-02", condition: "sunny", max: 32, min: 24 }
+]
 };
 
 
-// Seven-day forecast sample data
+// Current temperature unit
 
-const forecastData = [
+let unit = "C";
 
-    {
-        day: "Today",
-        icon: "fa-sun",
-        condition: "Sunny",
-        max: 31,
-        min: 23
-    },
 
-    {
-        day: "Saturday",
-        icon: "fa-cloud-sun",
-        condition: "Cloudy",
-        max: 29,
-        min: 22
-    },
+// Convert Celsius to Fahrenheit
 
-    {
-        day: "Sunday",
-        icon: "fa-cloud-rain",
-        condition: "Rainy",
-        max: 27,
-        min: 21
-    },
+function toFahrenheit(celsius) {
+    return Math.round((celsius * 9 / 5) + 32);
+}
 
-    {
-        day: "Monday",
-        icon: "fa-cloud",
-        condition: "Cloudy",
-        max: 28,
-        min: 20
-    },
 
-    {
-        day: "Tuesday",
-        icon: "fa-sun",
-        condition: "Sunny",
-        max: 32,
-        min: 24
-    },
+// Display temperature according to selected unit
 
-    {
-        day: "Wednesday",
-        icon: "fa-cloud-sun",
-        condition: "Partly Cloudy",
-        max: 30,
-        min: 22
-    },
+function displayTemperature(celsius) {
 
-    {
-        day: "Thursday",
-        icon: "fa-cloud-rain",
-        condition: "Rainy",
-        max: 26,
-        min: 20
+    if (unit === "F") {
+        return toFahrenheit(celsius) + "°F";
     }
 
-];
+    return Math.round(celsius) + "°C";
+}
 
 
-// Display current date
+// Get weather emoji
 
-const today = new Date();
+function getWeatherEmoji(condition) {
 
-document.getElementById("currentDate").textContent =
-    today.toLocaleDateString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
+    const weatherEmojis = {
+        sunny: "☀️",
+        cloudy: "☁️",
+        rain: "🌧️",
+        rainy: "🌧️",
+        partlycloudy: "⛅",
+        snow: "❄️",
+        storm: "⛈️"
+    };
+
+    return weatherEmojis[condition.toLowerCase()] || "🌤️";
+}
 
 
-// Function to display weather information
+// Change background based on weather condition
 
-function displayWeather(data) {
+function changeBackground(condition) {
 
-    document.getElementById("cityName").textContent = data.city;
+    document.body.classList.remove("sunny", "cloudy", "rainy");
 
-    document.getElementById("temperature").textContent = data.temp;
+    const weather = condition.toLowerCase();
 
-    document.getElementById("condition").textContent = data.condition;
+    if (weather === "sunny") {
+        document.body.classList.add("sunny");
+    }
 
-    document.getElementById("feelsLike").textContent = data.feels + "°C";
+    else if (weather === "cloudy") {
+        document.body.classList.add("cloudy");
+    }
 
-    document.getElementById("humidity").textContent = data.humidity + "%";
-
-    document.getElementById("wind").textContent = data.wind + " km/h";
-
-    document.getElementById("pressure").textContent = data.pressure + " hPa";
-
-    document.getElementById("visibility").textContent = data.visibility + " km";
-
-    document.querySelector(".weather-icon i").className =
-        "fa-solid " + data.icon;
+    else if (weather === "rain" || weather === "rainy") {
+        document.body.classList.add("rainy");
+    }
 
 }
 
 
-// Search functionality
+// Render current weather
+
+function renderCurrent(data) {
+
+    document.getElementById("cityName").textContent = data.city;
+
+    document.getElementById("currentDate").textContent =
+        new Date(data.date + "T00:00:00").toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    document.getElementById("temperature").textContent =
+        displayTemperature(data.temperature);
+
+    document.getElementById("feelsLike").textContent =
+        "Feels like " + displayTemperature(data.feelsLike);
+
+    document.getElementById("condition").textContent =
+        data.condition.charAt(0).toUpperCase() + data.condition.slice(1);
+
+    document.getElementById("weatherIcon").textContent =
+        getWeatherEmoji(data.condition);
+
+    document.getElementById("humidity").textContent =
+        data.humidity + "%";
+
+    document.getElementById("wind").textContent =
+        data.wind + " km/h";
+
+    document.getElementById("pressure").textContent =
+        data.pressure + " hPa";
+
+    document.getElementById("visibility").textContent =
+        data.visibility + " km";
+
+    // Change background based on current weather
+
+    changeBackground(data.condition);
+
+}
+
+
+// Render seven-day forecast
+
+function renderForecast(days) {
+
+    const forecastGrid = document.getElementById("forecastGrid");
+
+    forecastGrid.innerHTML = "";
+
+    days.forEach(function(day) {
+
+        const weekday = new Date(day.date + "T00:00:00")
+            .toLocaleDateString("en-IN", {
+                weekday: "short"
+            });
+
+        const card = document.createElement("div");
+
+        card.className = "forecast-card";
+
+        card.innerHTML = `
+            <h3>${weekday}</h3>
+
+            <div class="forecast-icon">
+                ${getWeatherEmoji(day.condition)}
+            </div>
+
+            <p>${day.condition.charAt(0).toUpperCase() + day.condition.slice(1)}</p>
+
+            <p class="forecast-temp">
+                ${displayTemperature(day.max)}
+            </p>
+
+            <p>
+                ${displayTemperature(day.min)}
+            </p>
+        `;
+
+        forecastGrid.appendChild(card);
+
+    });
+
+}
+
+
+// Render complete dashboard
+
+function renderDashboard() {
+
+    renderCurrent(sampleWeather.current);
+
+    renderForecast(sampleWeather.daily);
+
+}
+
+
+// Celsius/Fahrenheit toggle
+
+const unitToggle = document.getElementById("unitToggle");
+
+unitToggle.addEventListener("click", function() {
+
+    if (unit === "C") {
+
+        unit = "F";
+
+        unitToggle.textContent = "Switch to °C";
+
+    } else {
+
+        unit = "C";
+
+        unitToggle.textContent = "Switch to °F";
+
+    }
+
+    renderDashboard();
+
+});
+
+
+// Search city
 
 const searchForm = document.getElementById("searchForm");
 
-searchForm.addEventListener("submit", function (event) {
+searchForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const city = document.getElementById("cityInput")
-        .value.trim().toLowerCase();
+    const cityInput = document.getElementById("cityInput");
 
-    if (city === "") {
+    const cityName = cityInput.value.trim();
 
-        alert("Please enter a city name!");
+    const searchMessage = document.getElementById("searchMessage");
+
+    if (cityName === "") {
+
+        searchMessage.textContent = "Please enter a city name.";
+
+        cityInput.focus();
 
         return;
-
     }
 
-    if (weatherData[city]) {
+    searchMessage.textContent = "";
 
-        displayWeather(weatherData[city]);
+    // Update city name using sample data
 
-        document.getElementById("cityInput").value = "";
+    sampleWeather.current.city = cityName;
 
-    }
+    renderDashboard();
 
-    else {
-
-        alert(
-            "Weather data is not available for this city. Try Hyderabad, Mumbai, Delhi, Bangalore or Chennai."
-        );
-
-    }
+    cityInput.value = "";
 
 });
 
 
-// Generate seven-day forecast cards
+// Display dashboard when page loads
 
-const forecastGrid = document.getElementById("forecastGrid");
-
-forecastData.forEach(function (item) {
-
-    const card = document.createElement("div");
-
-    card.className = "forecast-card";
-
-    card.innerHTML = `
-
-        <h3 class="forecast-day">${item.day}</h3>
-
-        <div class="forecast-icon">
-            <i class="fa-solid ${item.icon}"></i>
-        </div>
-
-        <p class="forecast-condition">
-            ${item.condition}
-        </p>
-
-        <div class="forecast-temp">
-            ${item.max}°
-            <span>${item.min}°</span>
-        </div>
-
-    `;
-
-    forecastGrid.appendChild(card);
-
-});
-
-
-// Load default city weather
-
-displayWeather(weatherData.hyderabad);
+renderDashboard();
